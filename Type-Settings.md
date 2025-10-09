@@ -3,13 +3,13 @@
 ## Supported Types Overview
 
 <!--
-| Type Category     | Supported Types                                     | Available Widgets                 | Default Widget |
-| ----------------- | --------------------------------------------------- | --------------------------------- | -------------- |
-| **Numeric Types** | All integral & floating point types (except `bool`) | Input, Slider, Drag               | Input          |
-| **Boolean Type**  | `bool`                                              | Checkbox, Radio, Dropdown, Button | Checkbox       |
-| **Enum Types**    | Any C++ enum                                        | Dropdown, Radio, Slider, Drag     | Dropdown       |
-| **Struct/Classes**| Any C++ object with ``IMGUI_REFLECT`` macro         |                                   |                |
-| **std::string**   |          |                                   |                |
+| Type Category      | Supported Types                                     | Available Widgets                 | Default Widget |
+| ------------------ | --------------------------------------------------- | --------------------------------- | -------------- |
+| **Numeric Types**  | All integral & floating point types (except `bool`) | Input, Slider, Drag               | Input          |
+| **Boolean Type**   | `bool`                                              | Checkbox, Radio, Dropdown, Button | Checkbox       |
+| **Enum Types**     | Any C++ enum                                        | Dropdown, Radio, Slider, Drag     | Dropdown       |
+| **Struct/Classes** | Any C++ object with ``IMGUI_REFLECT`` macro         |                                   |                |
+| **std::string**    |                                                     |                                   |                |
 -->
 
 - **Numeric Types**
@@ -25,7 +25,7 @@
 - **Utilities**
     - ``std::pair``, ``std::tuple``
 - **Std sequence containers**
-    - ``std::vector``, ``std::array``, ``std::list``, ``std::deque``, ``std::set``
+    - ``std::vector``, ``std::array``, ``std::list``, ``std::deque``, ``std::set``, ``std::unordered_set``, ``std::unordered_multiset``, ``std::unordered_multiset``
 - **Std associative containers**
     - ``std::map``, ``std::unordered_map``,``std::multimap``,``std::unordered_multimap``
 
@@ -37,9 +37,9 @@
 
 ### Widget Types
 
-| Function      | Description                              | Available Options                      |
-| ------------- | ---------------------------------------- | -------------------------------------- |
-| `as_input()`  | Input field with step controls (default) | 
+| Function      | Description                              | Available Options |
+| ------------- | ---------------------------------------- | ----------------- |
+| `as_input()`  | Input field with step controls (default) |
 | `as_slider()` | Visual slider with range display         |
 | `as_drag()`   | Drag control with speed multiplier       |
 
@@ -160,17 +160,17 @@ Types: ``std::string``
 
 ### Widget Types
 
-| Function        | Description                               |
-| --------------- | ----------------------------------------- |
-| `as_multiline()` | Enable multiline text input |
+| Function          | Description                                          |
+| ----------------- | ---------------------------------------------------- |
+| `as_multiline()`  | Enable multiline text input                          |
 | `as_singleline()` | Sets settings back to be a default single-line input |  |
 
 ### Settings
 
-| Function             | Description                 | Default |
-| -------------------- | --------------------------- | ------- |
+| Function                  | Description                                                   | Default |
+| ------------------------- | ------------------------------------------------------------- | ------- |
 | `auto_resize(bool value)` | Enables multiline and sets the input height to string content | `false` |
-| `line_count(int count)` | Sets a specific line height | `-1` |
+| `line_count(int count)`   | Sets a specific line height                                   | `-1`    |
 
 
 ## Utilities
@@ -179,40 +179,40 @@ Types: ``std::pair``, ``std::tuple``
 
 ### Widget Types
 
-| Function        | Description                               | Default |
-| --------------- | ----------------------------------------- | ------- |
-| `as_dropdown()` | Hide each element behind a dropdown | false |
-| `as_grid()` | Display elements as a grid instead of single line | false |
-| `as_line()` | Display as single line | true |
+| Function        | Description                                       | Default |
+| --------------- | ------------------------------------------------- | ------- |
+| `as_dropdown()` | Hide each element behind a dropdown               | false   |
+| `as_grid()`     | Display elements as a grid instead of single line | false   |
+| `as_line()`     | Display as single line                            | true    |
 
 ### Settings
 
-| Function             | Description                 | Default |
-| -------------------- | --------------------------- | ------- |
-| `columns(int count)` | Set column count for when displayed as Grid | `3` |
+| Function             | Description                                 | Default |
+| -------------------- | ------------------------------------------- | ------- |
+| `columns(int count)` | Set column count for when displayed as Grid | `3`     |
 
 ## Std sequence containers
 
-Types: ``std::vector``, ``std::array``, ``std::list``, ``std::deque``, ``std::set``, ``std::multiset``
+Types: ``std::vector``, ``std::array``, ``std::list``, ``std::deque``, ``std::set``, ``std::multiset``, ``std::unordered_set``, ``std::unordered_multiset``, ``std::unordered_multiset``
 
-| Function        | Description                               | Default | std::vector | std::array | std::list | std::deque | std::set | std::multiset |
-| --------------- | ----------------------------------------- | ------- | ----------- | ---------- | --------- | ---------- | -------- | ------------- |
-| `as_dropdown()` | Hide each element behind a dropdown | false | ✅ | ✅ |  ✅ | ✅ | ✅ | ✅ |
-| `reorderable(bool value)` | Whether the user can move elements | true |  ✅ | ✅ |  ✅ |  ✅ | ❌ | ❌ |
-| `insertable(bool value)` | Whether the user can insert items | true | ✅ | ❌ |  ✅ |  ✅ | ✅ | ✅ |
-| `pop_up_on_insert(bool value)` | If there should be a pop-up when adding new item | true | ✅ | ❌ |  ✅ | ✅ | ✅ | ✅ |
-| `removable(bool value)` | Whether the user can remove elements | true | ✅ | ❌ |  ✅ |  ✅ | ✅ | ✅ |
+| Function                       | Description                                      | Default | std::vector | std::array | std::list | std::deque | std::set | std::multiset | std::unordered_set | std::unordered_multiset |
+| ------------------------------ | ------------------------------------------------ | ------- | ----------- | ---------- | --------- | ---------- | -------- | ------------- | ------------------ | ----------------------- |
+| `as_dropdown()`                | Hide each element behind a dropdown              | false   | ✅           | ✅          | ✅         | ✅          | ✅        | ✅             | ✅                  | ✅                       |
+| `reorderable(bool value)`      | Whether the user can move elements               | true    | ✅           | ✅          | ✅         | ✅          | ❌        | ❌             | ❌                  | ❌                       |
+| `insertable(bool value)`       | Whether the user can insert items                | true    | ✅           | ❌          | ✅         | ✅          | ✅        | ✅             | ✅                  | ✅                       |
+| `pop_up_on_insert(bool value)` | If there should be a pop-up when adding new item | true    | ✅           | ❌          | ✅         | ✅          | ✅        | ✅             | ✅                  | ✅                       |
+| `removable(bool value)`        | Whether the user can remove elements             | true    | ✅           | ❌          | ✅         | ✅          | ✅        | ✅             | ✅                  | ✅                       |
 
 ## Std associative containers
 
 Types: ``map``, ``unordered_map``, ``multimap``, ``unordered_multimap``
 
-| Function        | Description                               | Default |
-| --------------- | ----------------------------------------- | ------- |
-| `as_dropdown()` | Hide each element behind a dropdown | false |
-| `insertable(bool value)` | Whether the user can insert items | true |
-| `pop_up_on_insert(bool value)` | If there should be a pop-up when adding new item | true |
-| `removable(bool value)` | Whether the user can remove elements | true |
+| Function                       | Description                                      | Default |
+| ------------------------------ | ------------------------------------------------ | ------- |
+| `as_dropdown()`                | Hide each element behind a dropdown              | false   |
+| `insertable(bool value)`       | Whether the user can insert items                | true    |
+| `pop_up_on_insert(bool value)` | If there should be a pop-up when adding new item | true    |
+| `removable(bool value)`        | Whether the user can remove elements             | true    |
 
 ---
 
