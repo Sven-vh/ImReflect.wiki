@@ -2,11 +2,32 @@
 
 ## Supported Types Overview
 
+<!--
 | Type Category     | Supported Types                                     | Available Widgets                 | Default Widget |
 | ----------------- | --------------------------------------------------- | --------------------------------- | -------------- |
 | **Numeric Types** | All integral & floating point types (except `bool`) | Input, Slider, Drag               | Input          |
 | **Boolean Type**  | `bool`                                              | Checkbox, Radio, Dropdown, Button | Checkbox       |
 | **Enum Types**    | Any C++ enum                                        | Dropdown, Radio, Slider, Drag     | Dropdown       |
+| **Struct/Classes**| Any C++ object with ``IMGUI_REFLECT`` macro         |                                   |                |
+| **std::string**   |          |                                   |                |
+-->
+
+- **Numeric Types**
+    - ``int``, ``float``, ``double``, etc
+- **Boolean**
+    - ``bool``
+- **Enums**
+   - Reflected using [``magic_enum``](https://github.com/Neargye/magic_enum).
+- **Structs/Classes**
+    - Any C++ object that is reflected using ``IMGUI_REFLECT`` macro.
+- **String**
+    - std::string
+- **Utilities**
+    - ``std::pair``, ``std::tuple``
+- **Std sequence containers**
+    - ``std::vector``, ``std::array``, ``std::list``, ``std::deque``, ``std::set``
+- **Std associative containers**
+    - ``std::map``, ``std::unordered_map``,``std::multimap``,``std::unordered_multimap``
 
 ---
 
@@ -119,9 +140,85 @@
 
 ---
 
+## Structs / Classes
+
+To reflect objects, you need to define the ``IMGUI_REFLECT`` macro with the members you want to display. See:
+
+```cpp
+struct GameSettings {
+    int volume = 50;
+    float sensitivity = 1.0f;
+    bool fullscreen = false;
+};
+// Specify which member variables need to be shown
+IMGUI_REFLECT(GameSettings, volume, sensitivity, fullscreen)
+```
+
+## String
+
+Types: ``std::string``
+
+### Widget Types
+
+| Function        | Description                               |
+| --------------- | ----------------------------------------- |
+| `as_multiline()` | Enable multiline text input |
+| `as_singleline()` | Sets settings back to be a default single-line input |  |
+
+### Settings
+
+| Function             | Description                 | Default |
+| -------------------- | --------------------------- | ------- |
+| `auto_resize(bool value)` | Enables multiline and sets the input height to string content | `false` |
+| `line_count(int count)` | Sets a specific line height | `-1` |
+
+
+## Utilities
+
+Types: ``std::pair``, ``std::tuple``
+
+### Widget Types
+
+| Function        | Description                               | Default |
+| --------------- | ----------------------------------------- | ------- |
+| `as_dropdown()` | Hide each element behind a dropdown | false |
+| `as_grid()` | Display elements as a grid instead of single line | false |
+| `as_line()` | Display as single line | true |
+
+### Settings
+
+| Function             | Description                 | Default |
+| -------------------- | --------------------------- | ------- |
+| `columns(int count)` | Set column count for when displayed as Grid | `3` |
+
+## Std sequence containers
+
+Types: ``std::vector``, ``std::array``, ``std::list``, ``std::deque``, ``std::set``, ``std::multiset``
+
+| Function        | Description                               | Default | std::vector | std::array | std::list | std::deque | std::set | std::multiset |
+| --------------- | ----------------------------------------- | ------- | ----------- | ---------- | --------- | ---------- | -------- | ------------- |
+| `as_dropdown()` | Hide each element behind a dropdown | false | ✅ | ✅ |  ✅ | ✅ | ✅ | ✅ |
+| `reorderable(bool value)` | Whether the user can move elements | true |  ✅ | ✅ |  ✅ |  ✅ | ❌ | ❌ |
+| `insertable(bool value)` | Whether the user can insert items | true | ✅ | ❌ |  ✅ |  ✅ | ✅ | ✅ |
+| `pop_up_on_insert(bool value)` | If there should be a pop-up when adding new item | true | ✅ | ❌ |  ✅ | ✅ | ✅ | ✅ |
+| `removable(bool value)` | Whether the user can remove elements | true | ✅ | ❌ |  ✅ |  ✅ | ✅ | ✅ |
+
+## Std associative containers
+
+Types: ``map``, ``unordered_map``, ``multimap``, ``unordered_multimap``
+
+| Function        | Description                               | Default |
+| --------------- | ----------------------------------------- | ------- |
+| `as_dropdown()` | Hide each element behind a dropdown | false |
+| `insertable(bool value)` | Whether the user can insert items | true |
+| `pop_up_on_insert(bool value)` | If there should be a pop-up when adding new item | true |
+| `removable(bool value)` | Whether the user can remove elements | true |
+
+---
+
 ## Response Handling
 
-All widget types provide the following response functions for interaction tracking:
+**WIP** All widget types provide the following response functions for interaction tracking:
 
 | Function                       | Description                                                  |
 | ------------------------------ | ------------------------------------------------------------ |
