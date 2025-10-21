@@ -1,7 +1,6 @@
 # ImReflect - Type Settings Reference
 
-**Version:** 1.0  
-**Last Updated:** 2025
+**Version:** v0.2.0
 
 ---
 
